@@ -16,10 +16,10 @@ a{color:var(--or)}
 main{max-width:1240px;margin:auto;padding:32px max(4vw,16px) 120px}
 h1{font-size:clamp(38px,6vw,56px);line-height:1.05;margin:0 0 6px}
 .lead{color:var(--mute);margin:0 0 24px}
-.moi{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:22px;align-items:center;margin-bottom:20px}
+.ph{display:grid;grid-template-columns:1fr 1fr;gap:8px}.moi{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:22px;align-items:center;margin-bottom:20px}
 .moi img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;display:block}
 .moi h2{margin:0 0 8px;font-size:28px}.moi p{margin:6px 0;max-width:60ch}
-@media(max-width:560px){.moi{grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:14px}.moi h2{font-size:21px}}
+@media(max-width:700px){.moi{grid-template-columns:minmax(0,1fr);gap:14px}.moi h2{font-size:21px}}
 .avis{padding:14px 18px;border:1px solid var(--or);border-radius:14px;background:#1d160d;margin-bottom:22px}
 .avis h2{margin:0 0 6px;font-size:19px;color:var(--or)}.avis p{margin:4px 0}
 .barre{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5}
@@ -86,7 +86,7 @@ const TRX={
 '60 models at most per file, otherwise it is too heavy to send':'60 modèles au maximum par fichier, sinon il est trop lourd à envoyer','Save cancelled':'Enregistrement annulé','The file could not be created':'Le fichier n’a pas pu être créé',
 'Client name (optional)':'Nom du client (facultatif)','Client name':'Nom du client','Not saved: open the page signed in to your account':'Pas enregistré : ouvre la page connecté à ton compte','Saving failed, try again':'L’enregistrement a échoué, réessaie','Saved':'Enregistré',
 'Painted models':'Modèles peints','Untitled':'Sans nom','Others':'Autres','E.g. Zelda':'Ex. Zelda',
-'Sébastien holding his painted Guts figure':'Sébastien tenant sa figurine de Guts peinte'};
+'Sébastien holding his painted Guts figure':'Sébastien tenant sa figurine de Guts peinte','Sébastien next to his painted Guts figure':'Sébastien à côté de sa figurine de Guts peinte'};
 const TRP=[[/^(\d+) photos?$/,(m,n)=>n+' photo'+(n>1?'s':'')],[/^(\d+) models?$/,(m,n)=>n+' modèle'+(n>1?'s':'')],[/^(\d+) models? selected$/,(m,n)=>n+' modèle'+(n>1?'s choisis':' choisi')],
 [/^See the (.+) universe$/,(m,u)=>'Voir l’univers '+u],[/^Enlarge (.+)$/,(m,u)=>'Agrandir '+u],[/^(.+), photo (\d+)$/,(m,u,n)=>u+', photo '+n],[/^Photo moved to position (\d+)$/,(m,n)=>'Photo déplacée en position '+n],
 [/^Create client file \((\d+)\)$/,(m,n)=>'Créer le fichier client ('+n+')'],[/^Copy my list \((\d+)\)$/,(m,n)=>'Copier ma liste ('+n+')'],[/^Deleted \((\d+)\)$/,(m,n)=>'Supprimés ('+n+')'],
@@ -102,7 +102,7 @@ if(FR)document.title='Soul Forger : figurines en résine peintes à la main';</s
 <main>
 <h1>Soul Forger</h1>
 <p class="lead">Custom resin figures, printed and hand painted, from 20 to 60 cm. Tap a photo to enlarge it.</p>
-<section class="moi"><img src="me.jpg" alt="Sébastien holding his painted Guts figure"><div><h2>Hi, I'm Sébastien</h2><p>I have been painting figures for 3 years. What drives me is producing large-scale figures, the kind you hold with both hands, and spending all the time it takes on the details.</p><p>Every piece is printed in resin and painted by hand, one at a time.</p></div></section>
+<section class="moi"><div class="ph"><img src="me.jpg" alt="Sébastien holding his painted Guts figure"><img src="me2.jpg" alt="Sébastien next to his painted Guts figure"></div><div><h2>Hi, I'm Sébastien</h2><p>I have been painting figures for 3 years. What drives me is producing large-scale figures, the kind you hold with both hands, and spending all the time it takes on the details.</p><p>Every piece is printed in resin and painted by hand, one at a time.</p></div></section>
 <section class="avis"><h2>Models I offer to paint</h2><p>I do not buy a 3D file myself unless I have the right to sell prints of it. To stay legal, you buy the file from the creator's store and send it to me. I delete it once your figure is printed. The file is yours alone: no sharing, no reselling.</p><p>Models marked “Commercial license: no file needed” are covered by my studio memberships: nothing to buy.</p></section>
 <div class="barre"><button id="retour" type="button" hidden>← Universes</button><input id="q" type="search" placeholder="Search a model (Batman, Zelda…)" aria-label="Search a model"><select id="lic" aria-label="Universe"></select></div>
 <div id="g"><p class="vide">Loading the models…</p></div>
