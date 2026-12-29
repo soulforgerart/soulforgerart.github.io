@@ -52,7 +52,51 @@ dialog::backdrop{background:#000c}
 #dc{margin:0;padding:6px 14px;text-align:center;font-size:13px;font-style:italic;color:#e9e3dc}#dc.m{font-style:normal;font-weight:700;color:#7fd6a4}
 .df{display:flex;gap:10px;justify-content:center;padding:10px;flex-wrap:wrap}
 footer{margin-top:40px;color:var(--mute);font-size:14px}
+.gw{position:relative;display:grid;min-height:0;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}.fl{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;border-radius:12px;border:0;background:#000a;color:#fff;font-size:38px;line-height:1;padding:0;z-index:3}.fl.g{left:8px}.fl.d{right:8px}.fl:hover{background:#000d}
+.pv{position:absolute;left:10px;bottom:10px;max-width:70%;background:#000c;color:#fff;border-radius:8px;padding:3px 9px;font-size:13px;pointer-events:none;z-index:2}.im:has(.pv) .disc{display:none}
 </style>
+<script>const FR=/^fr\b/i.test(navigator.language||'');
+const TRX={
+'Custom resin figures, printed and hand painted, from 20 to 60 cm. Tap a photo to enlarge it.':'Figurines sur commande, imprimées en résine et peintes à la main, de 20 à 60 cm. Touchez une photo pour l’agrandir.',
+'Resin figures, printed and hand painted. Tap a photo to enlarge it.':'Figurines imprimées en résine et peintes à la main. Touchez une photo pour l’agrandir.',
+"Hi, I'm Sébastien":'Bonjour, moi c’est Sébastien',
+'I have been painting figures for 3 years. What drives me is producing large-scale figures, the kind you hold with both hands, and spending all the time it takes on the details.':'Je peins des figurines depuis 3 ans. Ce qui me passionne, c’est produire des figurines de grande taille, celles qu’on tient à deux mains, et prendre tout le temps qu’il faut pour les détails.',
+'Every piece is printed in resin and painted by hand, one at a time.':'Chaque pièce est imprimée en résine et peinte à la main, une par une.',
+'Models I offer to paint':'Les modèles que je propose de peindre',
+"I do not buy a 3D file myself unless I have the right to sell prints of it. To stay legal, you buy the file from the creator's store and send it to me. I delete it once your figure is printed. The file is yours alone: no sharing, no reselling.":'Je n’achète pas moi même un fichier 3D si je n’ai pas le droit d’en vendre les impressions. Pour être en règle, c’est vous qui achetez le fichier dans la boutique du créateur et me l’envoyez. Je le supprime dès que votre figurine est imprimée. Le fichier est à vous seul : pas de partage, pas de revente.',
+'Models marked “Commercial license: no file needed” are covered by my studio memberships: nothing to buy.':'Les modèles marqués « Licence commerciale : aucun fichier à fournir » sont couverts par mes abonnements aux studios : rien à acheter.',
+'Commercial license: no file needed':'Licence commerciale : aucun fichier à fournir',
+'Interpretation image. The final piece will be painted in the Soul Forger style. Non-contractual image.':'Image d’interprétation. La pièce finale sera peinte dans le style Soul Forger. Image non contractuelle.',
+'Painted by Soul Forger':'Peint par Soul Forger','Exclusive model':'Modèle exclusif',
+'Choose a universe to see its figures.':'Choisissez un univers pour voir ses figurines.',
+'All models':'Tous les modèles','See all':'Tout voir','All universes':'Tous les univers','← Universes':'← Univers',
+'Search a model (Batman, Zelda…)':'Chercher un modèle (Batman, Zelda…)','Search a model (Batman, Zelda...)':'Chercher un modèle (Batman, Zelda…)','Search a model':'Chercher un modèle','Universe':'Univers',
+'I want this one':'Je veux celle-ci','Selected':'Choisie','Copy my list':'Copier ma liste','Clear':'Vider','Close':'Fermer','Previous':'Précédente','Next':'Suivante',
+'Loading the models…':'Chargement des modèles…','No model matches.':'Aucun modèle ne correspond.','No deleted model.':'Aucun modèle supprimé.',
+'The models could not load. Refresh the page.':'Les modèles n’ont pas pu se charger. Rechargez la page.',
+'List copied: paste it in your message to me':'Liste copiée : collez la dans votre message','List copied: paste it into your message':'Liste copiée : collez la dans votre message','List copied':'Liste copiée',
+'Large photo':'Photo en grand','No photo':'Aucune photo','This photo does not load.':'Cette photo ne se charge pas.','Contact: Instagram':'Contact : Instagram',
+'Edit page':'Modifier la page','Done':'Terminer','Add a model':'Ajouter un modèle','Tick all shown':'Cocher tout l’affichage','Untick all':'Tout décocher','Create client file':'Créer le fichier client','Deleted':'Supprimés','Back to models':'Retour aux modèles',
+'← Move':'← Déplacer','Move →':'Déplacer →','Set as cover':'Mettre en couverture','Add photos':'Ajouter des photos','My painting':'C’est ma peinture','Not my painting':'Pas ma peinture','Remove this photo':'Retirer cette photo',
+'Name':'Nom','Add':'Ajouter','Cancel':'Annuler','For the client file':'Pour le fichier client','Painted model (by me or mine)':'Modèle peint (par moi ou à moi)','Studio with commercial license (client has no file to provide)':'Studio avec licence commerciale (le client n’a pas de fichier à fournir)',
+'Move to top':'Mettre en tête','Delete':'Supprimer','Restore':'Restaurer','Model restored':'Modèle restauré','Moved to top':'Placé en premier','Photo set as cover':'Photo mise en couverture','Photo removed':'Photo retirée',
+'Added to Painted models':'Ajouté aux Modèles peints','Removed from Painted models':'Retiré des Modèles peints','Disclaimer back on this photo':'Disclaimer remis sur cette photo','Photo marked as your painting':'Photo marquée comme ta peinture',
+'Commercial license: client has no file to provide':'Licence commerciale : le client n’a pas de fichier à fournir','License removed: client buys the file':'Licence retirée : le client achète le fichier',
+'Adding photos requires being signed in':'L’ajout de photos demande d’être connecté','A photo failed to upload':'Une photo n’est pas passée','Uploading photos…':'Envoi des photos…','Tick at least one model':'Coche au moins un modèle',
+'60 models at most per file, otherwise it is too heavy to send':'60 modèles au maximum par fichier, sinon il est trop lourd à envoyer','Save cancelled':'Enregistrement annulé','The file could not be created':'Le fichier n’a pas pu être créé',
+'Client name (optional)':'Nom du client (facultatif)','Client name':'Nom du client','Not saved: open the page signed in to your account':'Pas enregistré : ouvre la page connecté à ton compte','Saving failed, try again':'L’enregistrement a échoué, réessaie','Saved':'Enregistré',
+'Painted models':'Modèles peints','Untitled':'Sans nom','Others':'Autres','E.g. Zelda':'Ex. Zelda',
+'Sébastien holding his painted Guts figure':'Sébastien tenant sa figurine de Guts peinte'};
+const TRP=[[/^(\d+) photos?$/,(m,n)=>n+' photo'+(n>1?'s':'')],[/^(\d+) models?$/,(m,n)=>n+' modèle'+(n>1?'s':'')],[/^(\d+) models? selected$/,(m,n)=>n+' modèle'+(n>1?'s choisis':' choisi')],
+[/^See the (.+) universe$/,(m,u)=>'Voir l’univers '+u],[/^Enlarge (.+)$/,(m,u)=>'Agrandir '+u],[/^(.+), photo (\d+)$/,(m,u,n)=>u+', photo '+n],[/^Photo moved to position (\d+)$/,(m,n)=>'Photo déplacée en position '+n],
+[/^Create client file \((\d+)\)$/,(m,n)=>'Créer le fichier client ('+n+')'],[/^Copy my list \((\d+)\)$/,(m,n)=>'Copier ma liste ('+n+')'],[/^Deleted \((\d+)\)$/,(m,n)=>'Supprimés ('+n+')'],
+[/^(.+) deleted\. You can restore it from Deleted\.$/,(m,u)=>u+' supprimé. Tu peux le restaurer dans Supprimés.'],[/^(\d+) photos? added$/,(m,n)=>n+' photo'+(n>1?'s ajoutées':' ajoutée')],[/^(.+) added$/,(m,u)=>u+' ajouté'],
+[/^Preparing (.+)$/,(m,u)=>'Préparation '+u],[/^File saved \((.+) MB\)$/,(m,u)=>'Fichier enregistré ('+u+' Mo)'],[/^Selection prepared for (.+)\. (.*)$/,(m,u,r)=>'Sélection préparée pour '+u+'. '+trS(r)]];
+function trS(s){const t=s.trim();if(!t)return s;let r=TRX[t];if(r===undefined)for(const[re,f]of TRP){if(re.test(t)){r=t.replace(re,f);break}}return r===undefined?s:s.replace(t,r)}
+function trW(n){if(n.nodeType===3){const v=trS(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;return}if(n.nodeType!==1||n.tagName==='SCRIPT'||n.tagName==='STYLE'||n.tagName==='TEXTAREA')return;for(const a of['placeholder','aria-label','title','alt']){const o=n.getAttribute(a);if(o){const v=trS(o);if(v!==o)n.setAttribute(a,v)}}if(n.tagName==='INPUT'&&/^(button|submit)$/.test(n.type)&&n.value){const v=trS(n.value);if(v!==n.value)n.value=v}for(const c of n.childNodes)trW(c)}
+if(FR){document.documentElement.lang='fr';const go=()=>{trW(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trW(m.target);else if(m.type==='attributes')trW(m.target);else m.addedNodes.forEach(trW)}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title','alt']})};document.body?go():addEventListener('DOMContentLoaded',go)}
+
+if(FR)document.title='Soul Forger : figurines en résine peintes à la main';</script>
 </head>
 <body>
 <main>
@@ -65,10 +109,10 @@ footer{margin-top:40px;color:var(--mute);font-size:14px}
 <footer>Contact: Instagram <a href="https://www.instagram.com/soul__forger/">@soul__forger</a>, TikTok <a href="https://www.tiktok.com/@souls_forger">@souls_forger</a>.</footer>
 </main>
 <div id="bas" hidden><span id="nsel"></span><button id="cop" class="p" type="button">Copy my list</button><button id="vid" type="button">Clear</button></div>
-<dialog id="lb" aria-label="Large photo"><div class="dh"><b id="lt"></b><span id="ln"></span><button id="lx" type="button">Close</button></div><div id="gr"></div><p id="dc"></p><div class="df"><button id="lp" type="button">Previous</button><button id="ls" type="button"></button><button id="lq" type="button">Next</button></div></dialog>
+<dialog id="lb" aria-label="Large photo"><div class="dh"><b id="lt"></b><span id="ln"></span><button id="lx" type="button">Close</button></div><div class="gw"><div id="gr"></div><button id="pa" class="fl g" type="button" aria-label="Previous">‹</button><button id="pb" class="fl d" type="button" aria-label="Next">›</button></div><p id="dc"></p><div class="df"><button id="lp" type="button">Previous</button><button id="ls" type="button"></button><button id="lq" type="button">Next</button></div></dialog>
 <script>
 {
-const DISC='Interpretation image. The final piece will be painted in the Soul Forger style. Non-contractual image.',MIEN='Painted by Soul Forger',SF='Painted models';
+const DISC='Interpretation image. The final piece will be painted in the Soul Forger style. Non-contractual image.',MIEN='Painted by Soul Forger',SF=FR?'Modèles peints':'Painted models';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tri=x=>String(x).replace(/^(the|le|la|les|l')\s*/i,''),cmpU=(a,b)=>tri(a).localeCompare(tri(b),'en');
 const nz=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -77,24 +121,32 @@ try{JSON.parse(localStorage.getItem('sf-sel')||'[]').forEach(x=>sel.add(x))}catc
 const tag=(m,j)=>m.p[j]?`<span class="mien">${MIEN}</span>`:`<span class="disc">${DISC}</span>`;
 function univers(){const v=$('lic').value,s=[...new Set(M.map(m=>m.u))].sort(cmpU);$('lic').innerHTML='<option value="">All universes</option>'+(M.some(m=>m.sf)?`<option>${SF}</option>`:'')+s.map(x=>`<option>${esc(x)}</option>`).join('');$('lic').value=v}
 function liste(){const q=nz($('q').value.trim()),l=$('lic').value;return M.filter(m=>(!l||(l===SF?m.sf:m.u===l))&&(!q||nz(m.n+' '+m.u).includes(q)))}
-function carte(m){const on=sel.has(m.id),k=m.im.length;return `<article data-id="${esc(m.id)}" class="${on?'on':''}"><button class="im" type="button" data-a="voir" aria-label="Enlarge ${esc(m.n)}">${k?`<img loading="lazy" alt="" src="t/${esc(m.id)}.webp">`:''}${m.ex?'<span class="exc">Exclusive model</span>':''}${k?tag(m,0):''}<span class="nb">${k} photo${k>1?'s':''}</span></button><div class="tx"><div><h2>${esc(m.n)}</h2><small>${esc(m.u)}</small>${m.lc?'<br><span class="lc">Commercial license: no file needed</span>':''}</div><button type="button" class="${on?'p':''}" data-a="sel">${on?'Selected':'I want this one'}</button></div></article>`}
+function carte(m){const on=sel.has(m.id),k=m.im.length;return `<article data-id="${esc(m.id)}" class="${on?'on':''}"><button class="im" type="button" data-a="voir" aria-label="Enlarge ${esc(m.n)}">${k?`<img loading="lazy" alt="" src="t2/${esc(m.id)}.webp">`:''}${m.ex?'<span class="exc">Exclusive model</span>':''}${k?tag(m,0):''}<span class="nb">${k} photo${k>1?'s':''}</span></button><div class="tx"><div><h2>${esc(m.n)}</h2><small>${esc(m.u)}</small>${m.lc?'<br><span class="lc">Commercial license: no file needed</span>':''}</div><button type="button" class="${on?'p':''}" data-a="sel">${on?'Selected':'I want this one'}</button></div></article>`}
 function menu(){const g=new Map();M.forEach(x=>{if(!g.has(x.u))g.set(x.u,[]);g.get(x.u).push(x)});const s=[...g.entries()].sort((a,b)=>cmpU(a[0],b[0]));const sf=M.filter(x=>x.sf);if(sf.length)s.unshift([SF,sf]);
-return `<p class="vide" style="grid-column:1/-1;margin:0">Choose a universe to see its figures.</p>`+s.map(([u,l])=>{const f=l.find(x=>x.uc.includes(u)&&x.im.length)||l.find(x=>x.im.length)||l[0];return `<article class="uni"><button class="im" type="button" data-u="${esc(u)}" aria-label="See the ${esc(u)} universe">${f.im.length?`<img loading="lazy" alt="" src="t/${esc(f.id)}.webp">${tag(f,0)}`:''}<span class="nb">${l.length} model${l.length>1?'s':''}</span></button><div class="tx"><h2>${esc(u)}</h2></div></article>`}).join('')+`<article class="uni"><button class="im tous" type="button" data-u="*" aria-label="See all models"><span>All models</span><span class="nb">${M.length}</span></button><div class="tx"><h2>See all</h2></div></article>`}
+return `<p class="vide" style="grid-column:1/-1;margin:0">Choose a universe to see its figures.</p>`+s.map(([u,l])=>{const f=l.find(x=>x.uc.includes(u)&&x.im.length)||l.find(x=>x.im.length)||l[0];return `<article class="uni"><button class="im" type="button" data-u="${esc(u)}" aria-label="See the ${esc(u)} universe">${f.im.length?`<img loading="lazy" alt="" src="t2/${esc(f.id)}.webp">${tag(f,0)}`:''}<span class="nb">${l.length} model${l.length>1?'s':''}</span></button><div class="tx"><h2>${esc(u)}</h2></div></article>`}).join('')+`<article class="uni"><button class="im tous" type="button" data-u="*" aria-label="See all models"><span>All models</span><span class="nb">${M.length}</span></button><div class="tx"><h2>See all</h2></div></article>`}
 function dessine(){if(!toutVoir&&!$('lic').value&&!$('q').value.trim()){$('g').innerHTML=menu();$('retour').hidden=true;bas();return}$('retour').hidden=false;const l=liste();$('g').innerHTML=l.map(carte).join('')||'<p class="vide">No model matches.</p>';bas()}
 function bas(){const n=sel.size;$('bas').hidden=!n;$('nsel').textContent=n+' model'+(n>1?'s':'')+' selected';try{localStorage.setItem('sf-sel',JSON.stringify([...sel]))}catch(e){}}
 const un=id=>M.find(m=>m.id===id);
-function montre(){const m=un(cur),k=m.im.length;pos=k?(pos+k)%k:0;$('lt').textContent=m.n;$('ln').textContent=k?(pos+1)+' / '+k:'';$('ls').textContent=sel.has(cur)?'Selected':'I want this one';$('ls').className=sel.has(cur)?'p':'';const i=new Image();i.alt=m.n+', photo '+(pos+1);i.src='i/'+m.im[pos];$('gr').replaceChildren(i);$('dc').textContent=m.p[pos]?MIEN:DISC;$('dc').className=m.p[pos]?'m':'';if(m.im[pos+1])new Image().src='i/'+m.im[pos+1]}
+function montre(){const m=un(cur),k=m.im.length;pos=k?(pos+k)%k:0;$('lt').textContent=m.n;$('ln').textContent=k?(pos+1)+' / '+k:'';$('ls').textContent=sel.has(cur)?'Selected':'I want this one';$('ls').className=sel.has(cur)?'p':'';const i=new Image();i.alt=m.n+', photo '+(pos+1);i.src='i2/'+m.im[pos];$('gr').replaceChildren(i);$('dc').textContent=m.p[pos]?MIEN:DISC;$('dc').className=m.p[pos]?'m':'';if(m.im[pos+1])new Image().src='i2/'+m.im[pos+1]}
 $('g').addEventListener('click',e=>{const u=e.target.closest('[data-u]');if(u){if(u.dataset.u==='*'){toutVoir=true;$('lic').value=''}else{toutVoir=false;$('lic').value=u.dataset.u}dessine();scrollTo(0,$('g').offsetTop-80);return}
 const b=e.target.closest('[data-a]');if(!b)return;const id=b.closest('article').dataset.id;if(b.dataset.a==='voir'){if(!un(id).im.length)return;cur=id;pos=0;montre();$('lb').showModal()}else{sel.has(id)?sel.delete(id):sel.add(id);dessine()}});
+
+const modsU=u=>M.filter(x=>(u===SF?x.sf:x.u===u)&&x.im.length);let hv=null;
+function stopHv(){if(!hv)return;clearTimeout(hv.t);hv.img.src=hv.o;hv.cap.remove();hv=null}
+$('g').addEventListener('pointerover',e=>{if(e.pointerType&&e.pointerType!=='mouse')return;const b=e.target.closest('[data-u]');if(!b||(hv&&hv.b===b)||b.dataset.u==='*')return;stopHv();const img=b.querySelector('img'),l=modsU(b.dataset.u);if(!img||l.length<2)return;
+const cap=document.createElement('span');cap.className='pv';hv={b,img,o:img.src,i:0,cap};const k=l.findIndex(x=>img.src.endsWith('/t2/'+x.id+'.webp'));hv.i=k<0?0:k;
+const step=()=>{if(!hv||hv.b!==b)return;hv.i=(hv.i+1)%l.length;const m=l[hv.i],n=new Image();n.onload=()=>{if(hv&&hv.b===b){img.src=n.src;cap.textContent=m.n;if(!cap.isConnected)b.append(cap);hv.t=setTimeout(step,1100)}};n.onerror=()=>{if(hv&&hv.b===b)hv.t=setTimeout(step,100)};n.src='t2/'+m.id+'.webp'};hv.t=setTimeout(step,300)});
+$('g').addEventListener('pointerout',e=>{if(hv&&!hv.b.contains(e.relatedTarget))stopHv()});
+$('g').addEventListener('click',stopHv,true);
 $('retour').onclick=()=>{toutVoir=false;$('lic').value='';$('q').value='';dessine()};
 $('q').addEventListener('input',dessine);$('lic').addEventListener('change',()=>{toutVoir=false;dessine()});
-$('lp').onclick=()=>{pos--;montre()};$('lq').onclick=()=>{pos++;montre()};$('lx').onclick=()=>$('lb').close();
+$('lp').onclick=()=>{pos--;montre()};$('lq').onclick=()=>{pos++;montre()};$('pa').onclick=()=>$('lp').click();$('pb').onclick=()=>$('lq').click();$('lx').onclick=()=>$('lb').close();
 $('ls').onclick=()=>{sel.has(cur)?sel.delete(cur):sel.add(cur);montre();bas()};$('lb').addEventListener('close',dessine);
 $('lb').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')$('lp').click();if(e.key==='ArrowRight')$('lq').click()});
 let x0=null;$('gr').addEventListener('pointerdown',e=>x0=e.clientX);$('gr').addEventListener('pointerup',e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>50)$(d>0?'lp':'lq').click()});
 $('vid').onclick=()=>{sel.clear();dessine()};
-$('cop').onclick=async()=>{const t='Hello, here are the figures I am interested in:\n'+M.filter(m=>sel.has(m.id)).map(m=>'- '+m.n).join('\n');try{await navigator.clipboard.writeText(t);$('cop').textContent='List copied: paste it in your message to me'}catch(e){prompt('Copy your list:',t)}};
-fetch('data.json').then(r=>r.json()).then(d=>{M=d;univers();dessine()}).catch(()=>{$('g').innerHTML='<p class="vide">The models could not load. Refresh the page.</p>'});
+$('cop').onclick=async()=>{const t=(FR?'Bonjour, voici les figurines qui m’intéressent :\n':'Hello, here are the figures I am interested in:\n')+M.filter(m=>sel.has(m.id)).map(m=>'- '+m.n).join('\n');try{await navigator.clipboard.writeText(t);$('cop').textContent='List copied: paste it in your message to me'}catch(e){prompt(FR?'Copiez votre liste :':'Copy your list:',t)}};
+fetch('data.json?v=3').then(r=>r.json()).then(d=>{M=FR?d.map(m=>({...m,n:m.nf||m.n,u:m.uf||m.u,uc:m.ucf||m.uc})):d;univers();dessine()}).catch(()=>{$('g').innerHTML='<p class="vide">The models could not load. Refresh the page.</p>'});
 }
 </script>
 </body>
