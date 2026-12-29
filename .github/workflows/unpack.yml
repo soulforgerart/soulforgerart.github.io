@@ -12,6 +12,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and unzip
         run: |
+          if [ ! -f parts/count ]; then echo "waiting for all parts"; exit 0; fi
+          if [ "$(ls parts/site.zip.* | wc -l)" != "$(cat parts/count | tr -d '[:space:]')" ]; then echo "parts missing"; exit 0; fi
           cat parts/site.zip.* > /tmp/site.zip
           unzip -o -q /tmp/site.zip -d .
           git rm -r -q parts
