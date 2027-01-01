@@ -13,10 +13,10 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 a{color:var(--or)}
-main{max-width:1240px;margin:auto;padding:32px max(4vw,16px) 120px}
+main{max-width:1500px;margin:auto;padding:32px max(4vw,16px) 120px}
 h1{font-size:clamp(38px,6vw,56px);line-height:1.05;margin:0 0 6px}
 .lead{color:var(--mute);margin:0 0 24px}
-.moi{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:22px;align-items:center;margin-bottom:20px}
+.moi{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:22px;align-items:center;margin-bottom:20px}
 .moi img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;display:block}
 .moi h2{margin:0 0 8px;font-size:28px}.moi p{margin:6px 0;max-width:60ch}
 @media(max-width:560px){.moi{grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:14px}.moi h2{font-size:21px}}
@@ -26,7 +26,7 @@ h1{font-size:clamp(38px,6vw,56px);line-height:1.05;margin:0 0 6px}
 .barre input,.barre select,button{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px}
 .barre input{flex:1 1 240px}.barre select{flex:0 1 260px}
 button{cursor:pointer}button.p{background:var(--or);color:#1a1205;border-color:var(--or);font-weight:700}
-#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
 article{background:var(--card);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;border:2px solid transparent}
 article.on{border-color:var(--or)}
 .im{display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;border-radius:0;background:#0b0a0c;position:relative;overflow:hidden;min-height:0}
@@ -122,9 +122,9 @@ try{JSON.parse(localStorage.getItem('sf-sel')||'[]').forEach(x=>sel.add(x))}catc
 const tag=(m,j)=>m.p[j]?`<span class="mien">${MIEN}</span>`:`<span class="disc">${DISC}</span>`;
 function univers(){const v=$('lic').value,s=[...new Set(M.map(m=>m.u))].sort(cmpU);$('lic').innerHTML='<option value="">All universes</option>'+(M.some(m=>m.sf)?`<option>${SF}</option>`:'')+s.map(x=>`<option>${esc(x)}</option>`).join('');$('lic').value=v}
 function liste(){const q=nz($('q').value.trim()),l=$('lic').value;return M.filter(m=>(!l||(l===SF?m.sf:m.u===l))&&(!q||nz(m.n+' '+m.u).includes(q)))}
-function carte(m){const on=sel.has(m.id),k=m.im.length;return `<article data-id="${esc(m.id)}" class="${on?'on':''}"><button class="im" type="button" data-a="voir" aria-label="Enlarge ${esc(m.n)}">${k?`<img loading="lazy" alt="" src="t2/${esc(m.id)}.webp">`:''}${m.ex?'<span class="exc">Exclusive model</span>':''}${k?tag(m,0):''}<span class="nb">${k} photo${k>1?'s':''}</span></button><div class="tx"><div><h2>${esc(m.n)}</h2><small>${esc(m.u)}</small>${m.lc?'<br><span class="lc">Commercial license: no file needed</span>':''}</div><button type="button" class="${on?'p':''}" data-a="sel">${on?'Selected':'I want this one'}</button></div></article>`}
+function carte(m){const on=sel.has(m.id),k=m.im.length;return `<article data-id="${esc(m.id)}" class="${on?'on':''}"><button class="im" type="button" data-a="voir" aria-label="Enlarge ${esc(m.n)}">${k?`<img loading="lazy" alt="" src="i2/${esc(m.id)}_0.webp">`:''}${m.ex?'<span class="exc">Exclusive model</span>':''}${k?tag(m,0):''}<span class="nb">${k} photo${k>1?'s':''}</span></button><div class="tx"><div><h2>${esc(m.n)}</h2><small>${esc(m.u)}</small>${m.lc?'<br><span class="lc">Commercial license: no file needed</span>':''}</div><button type="button" class="${on?'p':''}" data-a="sel">${on?'Selected':'I want this one'}</button></div></article>`}
 function menu(){const g=new Map();M.forEach(x=>{if(!g.has(x.u))g.set(x.u,[]);g.get(x.u).push(x)});const s=[...g.entries()].sort((a,b)=>cmpU(a[0],b[0]));const sf=M.filter(x=>x.sf);if(sf.length)s.unshift([SF,sf]);
-return `<p class="vide" style="grid-column:1/-1;margin:0">Choose a universe to see its figures.</p>`+s.map(([u,l])=>{const f=l.find(x=>x.uc.includes(u)&&x.im.length)||l.find(x=>x.im.length)||l[0];return `<article class="uni"><button class="im" type="button" data-u="${esc(u)}" aria-label="See the ${esc(u)} universe">${f.im.length?`<img loading="lazy" alt="" src="t2/${esc(f.id)}.webp">${tag(f,0)}`:''}<span class="nb">${l.length} model${l.length>1?'s':''}</span></button><div class="tx"><h2>${esc(u)}</h2></div></article>`}).join('')+`<article class="uni"><button class="im tous" type="button" data-u="*" aria-label="See all models"><span>All models</span><span class="nb">${M.length}</span></button><div class="tx"><h2>See all</h2></div></article>`}
+return `<p class="vide" style="grid-column:1/-1;margin:0">Choose a universe to see its figures.</p>`+s.map(([u,l])=>{const f=l.find(x=>x.uc.includes(u)&&x.im.length)||l.find(x=>x.im.length)||l[0];return `<article class="uni"><button class="im" type="button" data-u="${esc(u)}" aria-label="See the ${esc(u)} universe">${f.im.length?`<img loading="lazy" alt="" src="i2/${esc(f.id)}_0.webp">${tag(f,0)}`:''}<span class="nb">${l.length} model${l.length>1?'s':''}</span></button><div class="tx"><h2>${esc(u)}</h2></div></article>`}).join('')+`<article class="uni"><button class="im tous" type="button" data-u="*" aria-label="See all models"><span>All models</span><span class="nb">${M.length}</span></button><div class="tx"><h2>See all</h2></div></article>`}
 function dessine(){if(!toutVoir&&!$('lic').value&&!$('q').value.trim()){$('g').innerHTML=menu();$('retour').hidden=true;bas();return}$('retour').hidden=false;const l=liste();$('g').innerHTML=l.map(carte).join('')||'<p class="vide">No model matches.</p>';bas()}
 function bas(){const n=sel.size;$('bas').hidden=!n;$('nsel').textContent=n+' model'+(n>1?'s':'')+' selected';try{localStorage.setItem('sf-sel',JSON.stringify([...sel]))}catch(e){}}
 const un=id=>M.find(m=>m.id===id);
@@ -136,8 +136,8 @@ addEventListener('load',e=>{const i=e.target;if(i.tagName!=='IMG'||!i.closest||!
 const modsU=u=>M.filter(x=>(u===SF?x.sf:x.u===u)&&x.im.length);let hv=null;
 function stopHv(){if(!hv)return;clearTimeout(hv.t);hv.img.src=hv.o;hv.cap.remove();hv=null}
 $('g').addEventListener('pointerover',e=>{if(e.pointerType&&e.pointerType!=='mouse')return;const b=e.target.closest('[data-u]');if(!b||(hv&&hv.b===b)||b.dataset.u==='*')return;stopHv();const img=b.querySelector('img'),l=modsU(b.dataset.u);if(!img||l.length<2)return;
-const cap=document.createElement('span');cap.className='pv';hv={b,img,o:img.src,i:0,cap};const k=l.findIndex(x=>img.src.endsWith('/t2/'+x.id+'.webp'));hv.i=k<0?0:k;
-const step=()=>{if(!hv||hv.b!==b)return;hv.i=(hv.i+1)%l.length;const m=l[hv.i],n=new Image();n.onload=()=>{if(hv&&hv.b===b){img.src=n.src;cap.textContent=m.n;if(!cap.isConnected)b.append(cap);hv.t=setTimeout(step,1100)}};n.onerror=()=>{if(hv&&hv.b===b)hv.t=setTimeout(step,100)};n.src='t2/'+m.id+'.webp'};hv.t=setTimeout(step,300)});
+const cap=document.createElement('span');cap.className='pv';hv={b,img,o:img.src,i:0,cap};const k=l.findIndex(x=>img.src.endsWith('/i2/'+x.id+'_0.webp'));hv.i=k<0?0:k;
+const step=()=>{if(!hv||hv.b!==b)return;hv.i=(hv.i+1)%l.length;const m=l[hv.i],n=new Image();n.onload=()=>{if(hv&&hv.b===b){img.src=n.src;cap.textContent=m.n;if(!cap.isConnected)b.append(cap);hv.t=setTimeout(step,1100)}};n.onerror=()=>{if(hv&&hv.b===b)hv.t=setTimeout(step,100)};n.src='i2/'+m.id+'_0.webp'};hv.t=setTimeout(step,300)});
 $('g').addEventListener('pointerout',e=>{if(hv&&!hv.b.contains(e.relatedTarget))stopHv()});
 $('g').addEventListener('click',stopHv,true);
 $('retour').onclick=()=>{toutVoir=false;$('lic').value='';$('q').value='';dessine()};
