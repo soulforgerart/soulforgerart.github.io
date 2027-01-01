@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#070706;--st:#0f0e0c;--st2:#15130f;--ln:#2b2720;--gold:#c8a55f;--gold2:#e9cf8f;--bone:#ddd4c1;--txt:#b5ad9c;--mute:#7c7567;--em:#e0782e;--ok:#9fcf8a;
+:root{--bg:#070706;--st:#0f0e0c;--st2:#15130f;--ln:#2b2720;--gold:#dd8a3e;--gold2:#f5b872;--bone:#ddd4c1;--txt:#b5ad9c;--mute:#7c7567;--em:#e0782e;--ok:#9fcf8a;
 --disp:"Cinzel",Georgia,serif;--body:"EB Garamond",Georgia,serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -35,10 +35,10 @@ h1,h2,h3,.disp{font-family:var(--disp);color:var(--bone);font-weight:400;letter-
 .btn::before{content:"";position:absolute;inset:0;z-index:-1;border-top:1px solid #c8a55f55;border-bottom:1px solid #c8a55f55;background:radial-gradient(60% 120% at 50% 50%,#c8a55f22,transparent 70%);transition:background .3s,border-color .3s}
 .btn:hover,.btn:focus-visible{color:#fff;outline:0}
 .btn:hover::before,.btn:focus-visible::before{background:radial-gradient(70% 140% at 50% 50%,#e9cf8f44,transparent 72%);border-color:var(--gold)}
-.btn.main{color:#1a140a;font-weight:700}
-.btn.main::before{background:linear-gradient(180deg,#e9cf8f,#b48f48);border:0;box-shadow:0 0 24px #c8a55f44}
-.btn.main:hover::before{background:linear-gradient(180deg,#f4e2b0,#c8a55f)}
-.btn.main:hover{color:#000}
+.btn.main{color:#fff;font-weight:700}
+.btn.main::before{background:linear-gradient(180deg,#f3a35a,#c4561d);border:0;box-shadow:0 0 26px #e0782e55}
+.btn.main:hover::before{background:linear-gradient(180deg,#ffbf7f,#dd6a2a)}
+.btn.main:hover{color:#fff}
 .btn.sm{padding:12px 14px;font-size:11px;min-height:42px;letter-spacing:.16em}
 .btn.on{color:var(--gold2)}
 .btn.on::before{border-color:var(--gold);background:#c8a55f18}
@@ -46,7 +46,7 @@ h1,h2,h3,.disp{font-family:var(--disp);color:var(--bone);font-weight:400;letter-
 header{position:sticky;top:0;z-index:20;background:linear-gradient(#070706f2,#070706d9);backdrop-filter:blur(6px);border-bottom:1px solid #c8a55f22}
 .hd{display:flex;align-items:center;gap:26px;height:72px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--bone)}
-.logo svg{width:32px;height:40px}
+.logo .lg{width:42px;height:42px;border-radius:50%;box-shadow:0 0 0 1px #dd8a3e99}
 .logo b{font:600 19px/1 var(--disp);letter-spacing:.18em;white-space:nowrap}
 nav{display:flex;gap:28px;margin-left:auto}
 nav a{font:500 12px/1 var(--disp);letter-spacing:.2em;text-transform:uppercase;color:var(--txt);text-decoration:none;padding:10px 0;position:relative}
@@ -54,15 +54,15 @@ nav a::after{content:"";position:absolute;left:50%;right:50%;bottom:2px;height:1
 nav a:hover{color:var(--gold2)}nav a:hover::after{left:0;right:0}
 .lang{display:flex;border:1px solid var(--ln)}
 .lang button{background:none;border:0;color:var(--mute);font:600 11px/1 var(--disp);padding:9px 10px;cursor:pointer;letter-spacing:.12em}
-.lang button[aria-pressed=true]{color:#1a140a;background:var(--gold)}
+.lang button[aria-pressed=true]{color:#fff;background:#d06a28}
 .bag{position:relative;background:none;border:1px solid var(--ln);color:var(--bone);width:44px;height:44px;cursor:pointer;display:grid;place-items:center}
 .bag:hover{border-color:var(--gold)}
-.bag b{position:absolute;top:-7px;right:-7px;background:var(--gold);color:#1a140a;font:700 11px/18px var(--disp);min-width:18px;height:18px;border-radius:9px;padding:0 4px}
+.bag b{position:absolute;top:-7px;right:-7px;background:#d06a28;color:#fff;font:700 11px/18px var(--disp);min-width:18px;height:18px;border-radius:9px;padding:0 4px}
 .bag b:empty{display:none}
 .burger{display:none}
 /* title screen */
 .title{min-height:calc(100svh - 72px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 0 60px;position:relative}
-.title .emb{width:74px;height:92px;margin-bottom:6px;filter:drop-shadow(0 0 18px #e0782e55)}
+.title .medal{width:clamp(110px,14vw,160px);height:auto;border-radius:50%;margin-bottom:14px;box-shadow:0 0 0 1px #dd8a3e,0 0 0 6px #070706,0 0 0 7px #dd8a3e55,0 0 50px #e0782e55}
 .title h1{font-size:clamp(50px,10vw,138px);font-weight:400;letter-spacing:.12em;background:linear-gradient(180deg,#f3ecdc 0%,#cfc5ae 45%,#8d826c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 4px 30px #0009);margin-right:-.12em}
 .title .sub{font:500 clamp(12px,1.4vw,16px)/1 var(--disp);letter-spacing:.5em;color:var(--gold);text-transform:uppercase;margin-right:-.5em}
 .lore{font-style:italic;font-size:clamp(18px,2vw,23px);max-width:40ch;color:var(--txt);margin:6px auto 34px}
@@ -105,11 +105,23 @@ section{padding:100px 0}
 .dlg .opts a:hover,.dlg .opts a:focus-visible{color:#fff;outline:0}
 .dlg .opts a:hover::before,.dlg .opts a:focus-visible::before{opacity:1}
 .dlg .hint{margin-top:14px;font:500 10px/1 var(--disp);letter-spacing:.3em;color:var(--mute);text-transform:uppercase}
+.show{max-width:1100px;margin:auto}
+.show .big{display:block;margin:auto;width:fit-content;max-width:100%;border:0;padding:0;background:#070706;cursor:zoom-in;position:relative;box-shadow:0 0 0 1px #dd8a3e66,0 0 0 6px #070706,0 0 0 7px #dd8a3e33,0 30px 90px #000,0 0 80px #e0782e1a}
+
+.show .big img{display:block;width:auto;max-width:100%;max-height:min(82svh,860px);height:auto}
+.thumbs{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.thumbs button{width:74px;height:74px;border:1px solid var(--ln);padding:0;background:#000;cursor:pointer;overflow:hidden}
+.thumbs button[aria-current=true]{border-color:var(--gold)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.cap{text-align:center;margin-top:18px}
+.cap b{display:block;font:500 18px/1.3 var(--disp);letter-spacing:.2em;text-transform:uppercase;color:var(--bone)}
+.cap span{font-style:italic;color:var(--gold)}
+.show .big img{min-height:200px}@media(max-width:600px){.show .big img{max-height:70svh}.thumbs button{width:56px;height:56px}}
 /* universes */
 #uni{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
 .ut{position:relative;aspect-ratio:3/4;overflow:hidden;border:0;padding:0;cursor:pointer;background:#000;display:block;text-align:left}
-.ut img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;transition:transform .8s,filter .6s;filter:grayscale(.85) brightness(.55) contrast(1.05)}
-.ut:hover img,.ut:focus-visible img{transform:scale(1.05);filter:grayscale(0) brightness(.85)}
+.ut img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;transition:transform .8s,filter .6s;filter:brightness(.72) saturate(1.05)}
+.ut:hover img,.ut:focus-visible img{transform:scale(1.05);filter:brightness(.95) saturate(1.1)}
 .ut::before{content:"";position:absolute;inset:8px;border:1px solid #c8a55f33;z-index:2;transition:.4s;pointer-events:none}
 .ut:hover::before,.ut:focus-visible::before{border-color:#c8a55fb0;box-shadow:inset 0 0 30px #c8a55f22}
 .ut::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#070706f2)}
@@ -135,7 +147,7 @@ section{padding:100px 0}
 .mi img.fit{object-fit:contain}
 .mc:hover .mi img{transform:scale(1.03);filter:brightness(1)}
 .badge{position:absolute;top:10px;left:10px;font:600 9px/1 var(--disp);letter-spacing:.2em;text-transform:uppercase;padding:7px 9px;background:#070706d9;color:var(--gold2);border:1px solid #c8a55f66}
-.badge.or{background:linear-gradient(180deg,#e9cf8f,#b48f48);color:#1a140a;border:0}
+.badge.or{background:linear-gradient(180deg,#f3a35a,#c4561d);color:#fff;border:0}
 .nb{position:absolute;top:10px;right:10px;font:italic 14px/1 var(--body);padding:5px 8px;background:#000b;color:var(--bone)}
 .mt{padding:16px 16px 16px;display:flex;flex-direction:column;gap:12px;flex:1;text-align:center}
 .mt h3{font-size:14px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;line-height:1.35}
@@ -232,7 +244,7 @@ dialog::backdrop{background:#000e}
 #won{position:fixed;inset:0;z-index:60;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .8s}
 #won.on{opacity:1}
 #won div{width:100%;text-align:center;padding:40px 0;background:linear-gradient(90deg,transparent,#000c 20%,#000c 80%,transparent)}
-#won b{display:block;font:400 clamp(34px,7vw,84px)/1 var(--disp);letter-spacing:.14em;background:linear-gradient(180deg,#f4e2b0,#b48f48);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 20px #c8a55f66)}
+#won b{display:block;font:400 clamp(34px,7vw,84px)/1 var(--disp);letter-spacing:.14em;background:linear-gradient(180deg,#ffd9a8,#d9742e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 20px #c8a55f66)}
 #won small{display:block;margin-top:14px;font-style:italic;color:var(--bone);font-size:20px}
 @media(max-width:960px){
  nav{position:fixed;top:72px;left:0;right:0;flex-direction:column;gap:0;background:#070706;border-bottom:1px solid #c8a55f33;padding:8px 18px 16px;display:none}
@@ -247,7 +259,7 @@ dialog::backdrop{background:#000e}
 @media(max-width:600px){
  body{font-size:18px}
  section{padding:70px 0}
- .hd{height:64px}.logo b{font-size:15px;letter-spacing:.12em}.logo svg{width:26px;height:32px}
+ .hd{height:64px}.logo b{font-size:15px;letter-spacing:.12em}.logo .lg{width:34px;height:34px}
  header .lang button{padding:8px 8px}
  .title{min-height:calc(100svh - 64px)}
  .title .sub{letter-spacing:.32em;margin-right:-.32em}
@@ -276,7 +288,7 @@ dialog::backdrop{background:#000e}
 </defs></svg>
 
 <header><div class="wrap hd">
- <a class="logo" href="#top" aria-label="Soul Forger"><svg aria-hidden="true"><use href="#emb"/></svg><b>SOUL FORGER</b></a>
+ <a class="logo" href="#top" aria-label="Soul Forger"><img class="lg" src="logo.webp" alt="" width="42" height="42"><b>SOUL FORGER</b></a>
  <nav id="nav">
   <a href="#univers" data-t="navUni"></a>
   <a href="#modeles" data-t="navMod"></a>
@@ -291,7 +303,7 @@ dialog::backdrop{background:#000e}
 
 <main id="top">
 <div class="wrap title">
- <svg class="emb" aria-hidden="true"><use href="#emb"/></svg>
+ <img class="medal" src="logo.webp" alt="Soul Forger" width="150" height="150">
  <h1>Soul Forger</h1>
  <div class="sub" data-t="heroSub"></div>
  <div class="orn"><i></i></div>
@@ -305,16 +317,11 @@ dialog::backdrop{background:#000e}
  <div class="stats"><div><b>1/4</b><small data-t="sc4"></small></div><div><b>1/3</b><small data-t="sc3"></small></div><div><b data-t="handB"></b><small data-t="handS"></small></div></div>
 </div>
 
-<section id="atelier" style="padding-top:40px"><div class="wrap npcw">
- <div class="npc"><div class="frame"><span class="glow"></span><img src="pnj.webp" alt="" data-ta="npcAlt" loading="lazy"><span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span></div></div>
- <div class="dlg" aria-live="polite">
-  <span class="nm" data-t="npcName"></span><span class="role" data-t="npcRole"></span>
-  <p id="say"></p>
-  <ul class="opts">
-   <li><a href="#modeles" data-t="opt1"></a></li>
-   <li><a href="#commande" data-t="opt2"></a></li>
-   <li><a href="#" id="optWho" data-t="opt3"></a></li>
-  </ul>
+<section id="atelier" style="padding-top:30px"><div class="wrap">
+ <div class="sh"><h2 data-t="showH"></h2><div class="orn"><i></i></div><p data-t="showP"></p></div>
+ <div class="show"><button type="button" class="big" id="showBig" aria-label=""><img id="showImg" src="i2/m183_0.webp" alt="" loading="lazy"></button>
+  <div class="thumbs" id="thumbs"></div>
+  <div class="cap"><b data-t="showName"></b><span data-t="showSub"></span></div>
  </div>
 </div></section>
 
@@ -381,7 +388,7 @@ dialog::backdrop{background:#000e}
 
 <footer><div class="wrap">
  <div class="ft">
-  <div><a class="logo" href="#top"><svg aria-hidden="true"><use href="#emb"/></svg><b>SOUL FORGER</b></a><p style="margin-top:14px" data-t="ftAbout"></p></div>
+  <div><a class="logo" href="#top"><img class="lg" src="logo.webp" alt="" width="42" height="42"><b>SOUL FORGER</b></a><p style="margin-top:14px" data-t="ftAbout"></p></div>
   <div><h4 data-t="ftFollow"></h4><p><a href="https://www.instagram.com/soul__forger/" rel="noopener" target="_blank">Instagram · @soul__forger</a></p><p><a href="https://www.tiktok.com/@souls_forger" rel="noopener" target="_blank">TikTok · @souls_forger</a></p></div>
   <div><h4 data-t="ftContact"></h4><p><a href="mailto:seb.soul.forger@gmail.com">seb.soul.forger@gmail.com</a></p><p><a href="#commande" data-t="ctaOrder"></a></p></div>
  </div>
@@ -398,7 +405,7 @@ dialog::backdrop{background:#000e}
 <script>
 const MAIL='seb.soul.forger@gmail.com',W3K='e38a18b3-c3dd-4ffc-8ca5-b2c3a7a95858';
 const T={
-fr:{lore:'Dans l’âge du feu, les héros ne meurent pas. Ils sont forgés dans la résine, et peints à la main.',menu1:'Voir les modèles',menu2:'Demander ma figurine',menu3:'Rencontrer le forgeron',menu4:'Les tailles',npcRole:'Peintre de figurines, gardien de la forge',wonB:'Demande envoyée',wonS:'Le forgeron vous répondra par mail.',logoSub:'Figurines peintes',navUni:'Univers',navMod:'Modèles',navAt:'L’atelier',navSize:'Tailles',navOrder:'Commander',kick:'Résine · Grand format · Peint à la main',heroSub:'Figurines de collection',lead:'Je donne vie à vos héros en résine, en grand format, et je les peins à la main, pièce par pièce.',ctaMod:'Voir les modèles',ctaOrder:'Demander ma figurine',sc4:'Échelle',sc3:'Échelle',handB:'100 %',handS:'Peint à la main',npcAlt:'Sébastien, le peintre de Soul Forger, à côté de sa figurine de Guts',npcName:'Sébastien · Le forgeron',
+fr:{showH:'Ma pièce maîtresse',showP:'Pour juger la qualité, rien ne vaut une vraie pièce. Guts, imprimé en résine et peint entièrement à la main dans mon atelier.',showName:'Guts · Berserk',showSub:'Peint à la main par Soul Forger',lore:'Dans l’âge du feu, les héros ne meurent pas. Ils sont forgés dans la résine, et peints à la main.',menu1:'Voir les modèles',menu2:'Demander ma figurine',menu3:'Voir ma pièce maîtresse',menu4:'Les tailles',npcRole:'Peintre de figurines, gardien de la forge',wonB:'Demande envoyée',wonS:'Le forgeron vous répondra par mail.',logoSub:'Figurines peintes',navUni:'Univers',navMod:'Modèles',navAt:'Réalisation',navSize:'Tailles',navOrder:'Commander',kick:'Résine · Grand format · Peint à la main',heroSub:'Figurines de collection',lead:'Je donne vie à vos héros en résine, en grand format, et je les peins à la main, pièce par pièce.',ctaMod:'Voir les modèles',ctaOrder:'Demander ma figurine',sc4:'Échelle',sc3:'Échelle',handB:'100 %',handS:'Peint à la main',npcAlt:'Sébastien, le peintre de Soul Forger, à côté de sa figurine de Guts',npcName:'Sébastien · Le forgeron',
 say:['Salut, voyageur. Je peins des figurines depuis 3 ans.','Mon truc, c’est le grand format : des pièces qu’on tient à deux mains, et tout le temps qu’il faut sur les détails.','Chaque figurine est imprimée en résine et peinte à la main, une à la fois. Choisis ton héros, je m’occupe du reste.'],
 opt1:'Montre moi tes modèles',opt2:'Je veux commander une figurine',opt3:'Parle moi de toi',uniH:'Choisissez votre univers',uniP:'Jeux vidéo, manga, films et comics : choisissez un monde pour voir ses figurines.',uniNote:'L’achat du fichier du modèle se fait par vous, via le lien officiel de son créateur.',uniAll:'Tous les modèles',models:n=>n+' modèle'+(n>1?'s':''),sfU:'Peints par Soul Forger',
 modH:'Les modèles',modP:'Les images montrent le modèle d’origine. La pièce finale est peinte dans le style Soul Forger.',search:'Chercher un modèle (Batman, Zelda…)',allU:'Tous les univers',count:n=>n+' modèle'+(n>1?'s':''),more:'Voir plus',none:'Aucun modèle ne correspond.',
@@ -413,7 +420,7 @@ privacy:'Vos informations servent uniquement à répondre à votre demande.',ok:
 size:'Taille',remove:'Retirer',added:'Ajoutée à votre demande',toOrder:'Voir ma demande',bag:'Ma demande',
 ftAbout:'Figurines en résine grand format, imprimées et peintes à la main en France.',ftFollow:'Suivez moi',ftContact:'Contact',copy:'© '+new Date().getFullYear()+' Soul Forger. Les personnages appartiennent à leurs ayants droit ; les images des modèles appartiennent à leurs créateurs.',
 disc:'Image d’interprétation. La pièce finale sera peinte dans le style Soul Forger. Image non contractuelle.',mien:'Pièce peinte par Soul Forger.',close:'Fermer',prev:'Précédente',next:'Suivante'},
-en:{lore:'In the age of fire, heroes do not die. They are forged in resin, and painted by hand.',menu1:'See the models',menu2:'Request my figure',menu3:'Meet the forger',menu4:'Sizes',npcRole:'Figure painter, keeper of the forge',wonB:'Request sent',wonS:'The forger will answer you by email.',logoSub:'Painted figures',navUni:'Universes',navMod:'Models',navAt:'The workshop',navSize:'Sizes',navOrder:'Order',kick:'Resin · Large scale · Hand painted',heroSub:'Collector figures',lead:'I bring your heroes to life in resin, at large scale, and paint them by hand, one piece at a time.',ctaMod:'See the models',ctaOrder:'Request my figure',sc4:'Scale',sc3:'Scale',handB:'100%',handS:'Hand painted',npcAlt:'Sébastien, the Soul Forger painter, next to his Guts figure',npcName:'Sébastien · The forger',
+en:{showH:'My masterpiece',showP:'To judge the quality, nothing beats a real piece. Guts, printed in resin and fully hand painted in my workshop.',showName:'Guts · Berserk',showSub:'Hand painted by Soul Forger',lore:'In the age of fire, heroes do not die. They are forged in resin, and painted by hand.',menu1:'See the models',menu2:'Request my figure',menu3:'See my masterpiece',menu4:'Sizes',npcRole:'Figure painter, keeper of the forge',wonB:'Request sent',wonS:'The forger will answer you by email.',logoSub:'Painted figures',navUni:'Universes',navMod:'Models',navAt:'My work',navSize:'Sizes',navOrder:'Order',kick:'Resin · Large scale · Hand painted',heroSub:'Collector figures',lead:'I bring your heroes to life in resin, at large scale, and paint them by hand, one piece at a time.',ctaMod:'See the models',ctaOrder:'Request my figure',sc4:'Scale',sc3:'Scale',handB:'100%',handS:'Hand painted',npcAlt:'Sébastien, the Soul Forger painter, next to his Guts figure',npcName:'Sébastien · The forger',
 say:['Hi, traveller. I have been painting figures for 3 years.','My thing is large scale: pieces you hold with both hands, and all the time it takes on the details.','Every figure is printed in resin and painted by hand, one at a time. Pick your hero, I take care of the rest.'],
 opt1:'Show me your models',opt2:'I want to order a figure',opt3:'Tell me about you',uniH:'Choose your universe',uniP:'Video games, manga, films and comics: pick a world to see its figures.',uniNote:'You buy the model file yourself, through its creator’s official link.',uniAll:'All models',models:n=>n+' model'+(n>1?'s':''),sfU:'Painted by Soul Forger',
 modH:'The models',modP:'Images show the original model. The final piece is painted in the Soul Forger style.',search:'Search a model (Batman, Zelda…)',allU:'All universes',count:n=>n+' model'+(n>1?'s':''),more:'Show more',none:'No model matches.',
@@ -453,11 +460,10 @@ function applyLang(){
  if(M.length){unis();filters();grid();gal();picks()}
 }
 let sayI=0,sayTm;
-function say(){const l=t('say'),s=l[sayI%l.length],p=$('say');clearTimeout(sayTm);
+function say(){const p=$('say');if(!p)return;const l=t('say'),s=l[sayI%l.length];clearTimeout(sayTm);
  if(matchMedia('(prefers-reduced-motion:reduce)').matches){p.textContent=s;return}
  let i=0;p.textContent='';const step=()=>{p.textContent=s.slice(0,++i);if(i<s.length)sayTm=setTimeout(step,18)};step()}
-$('optWho').addEventListener('click',e=>{e.preventDefault();sayI++;say()});
-document.querySelector('.dlg').addEventListener('click',e=>{if(e.target.closest('a'))return;sayI++;say()});
+
 
 function groups(){const g=new Map();M.forEach(m=>{const k=un(m);if(!g.has(k))g.set(k,[]);g.get(k).push(m)});return [...g].sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0]))}
 function unis(){
@@ -529,8 +535,12 @@ $('burger').onclick=()=>{const o=$('nav').classList.toggle('open');$('burger').s
 $('nav').addEventListener('click',e=>{if(e.target.closest('a'))$('nav').classList.remove('open')});
 document.querySelectorAll('a[href="#commande"]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>document.querySelector('#fm [name=name]').focus({preventScroll:true}),600)));
 
+function show(){const m=M.find(x=>x.id==='m183');if(!m){$('atelier').hidden=true;return}const js=m.p.map((p,j)=>p?j:-1).filter(j=>j>=0);
+ $('thumbs').innerHTML=js.map((j,k)=>`<button type="button" data-j="${j}" aria-current="${k===0}"><img loading="lazy" alt="" src="${img(m,j)}"></button>`).join('');
+ $('thumbs').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('showImg').src=img(m,+b.dataset.j);$('showBig').dataset.j=b.dataset.j;[...$('thumbs').children].forEach(x=>x.setAttribute('aria-current',x===b))};
+ $('showBig').onclick=()=>openLb(m,+($('showBig').dataset.j||0));$('showBig').setAttribute('aria-label',nm(m))}
 applyLang();save();
-fetch('data.json').then(r=>r.json()).then(d=>{M=d;for(const id of [...sel.keys()])if(!M.some(m=>m.id===id))sel.delete(id);save();unis();filters();grid();gal();picks()});
+fetch('data.json').then(r=>r.json()).then(d=>{M=d;show();for(const id of [...sel.keys()])if(!M.some(m=>m.id===id))sel.delete(id);save();unis();filters();grid();gal();picks()});
 
 /* embers */
 (()=>{const c=$('embers'),x=c.getContext('2d');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;let W,H,P=[];
