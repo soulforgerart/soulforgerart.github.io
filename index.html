@@ -44,15 +44,15 @@ article.on{border-color:var(--or)}
 .vide{color:var(--mute)}
 #bas[hidden],[hidden]{display:none!important}
 #bas{position:fixed;left:0;right:0;bottom:0;background:#1d160dee;border-top:1px solid var(--or);padding:12px max(4vw,16px);display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;z-index:9}
-dialog{width:min(820px,94vw);height:min(860px,92dvh);padding:0;border:1px solid var(--line);border-radius:16px;background:#0b0a0c;color:var(--ink)}
+dialog{width:min(980px,94vw);height:min(900px,92dvh);overflow:hidden;padding:0;border:1px solid var(--line);border-radius:16px;background:#0b0a0c;color:var(--ink)}
 dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
 dialog::backdrop{background:#000c}
 .dh{display:flex;gap:10px;align-items:center;padding:10px 14px}.dh b{flex:1}
-#gr{display:grid;min-height:0}#gr img{width:100%;height:100%;object-fit:contain;display:block}
+#gr{position:absolute;inset:0;display:block;min-height:0}#gr img{width:100%;height:100%;object-fit:contain;display:block}
 #dc{margin:0;padding:6px 14px;text-align:center;font-size:13px;font-style:italic;color:#e9e3dc}#dc.m{font-style:normal;font-weight:700;color:#7fd6a4}
 .df{display:flex;gap:10px;justify-content:center;padding:10px;flex-wrap:wrap}
 footer{margin-top:40px;color:var(--mute);font-size:14px}
-.gw{position:relative;display:grid;min-height:0;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}.fl{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;border-radius:12px;border:0;background:#000a;color:#fff;font-size:38px;line-height:1;padding:0;z-index:3}.fl.g{left:8px}.fl.d{right:8px}.fl:hover{background:#000d}
+.gw{position:relative;overflow:hidden;display:grid;min-height:0;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}.fl{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;border-radius:12px;border:0;background:#000a;color:#fff;font-size:38px;line-height:1;padding:0;z-index:3}.fl.g{left:8px}.fl.d{right:8px}.fl:hover{background:#000d}
 .pv{position:absolute;left:10px;bottom:10px;max-width:70%;background:#000c;color:#fff;border-radius:8px;padding:3px 9px;font-size:13px;pointer-events:none;z-index:2}.im:has(.pv) .disc{display:none}
 .im img.fit{object-fit:contain!important;background:#0b0a0c}
 </style>
