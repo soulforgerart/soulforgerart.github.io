@@ -73,7 +73,7 @@ section{padding:90px 0}
 .sh{text-align:center;margin-bottom:46px}
 .sh h2{font-size:clamp(30px,4.2vw,52px);font-weight:900;display:inline-block;position:relative;padding-bottom:16px}
 .sh h2::after{content:"";position:absolute;left:18%;right:18%;bottom:0;height:7px;background:var(--or);filter:url(#rough)}
-.sh p{max-width:62ch;margin:18px auto 0}
+.sh p{max-width:62ch;margin:18px auto 0}.sh p.unote{margin-top:12px;display:inline-block;border:1px solid #e4631c66;background:#e4631c14;padding:10px 16px;font-size:15px;color:var(--ink)}
 /* universes */
 #uni{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
 .ut{position:relative;aspect-ratio:4/5;overflow:hidden;border:0;padding:0;cursor:pointer;background:#000;display:block;text-align:left}
@@ -270,7 +270,7 @@ dialog::backdrop{background:#000d}
 </div>
 
 <section id="univers"><div class="wrap">
- <div class="sh"><h2 data-t="uniH"></h2><p data-t="uniP"></p></div>
+ <div class="sh"><h2 data-t="uniH"></h2><p data-t="uniP"></p><p class="unote" data-t="uniNote"></p></div>
  <div id="uni"></div>
 </div></section>
 
@@ -351,7 +351,7 @@ const MAIL='seb.soul.forger@gmail.com';
 const T={
 fr:{logoSub:'Figurines peintes',navUni:'Univers',navMod:'Modèles',navAt:'L’atelier',navSize:'Tailles',navOrder:'Commander',kick:'Résine · Grand format · Peint à la main',heroSub:'Figurines de collection',lead:'Je donne vie à vos héros en résine, en grand format, et je les peins à la main, pièce par pièce.',ctaMod:'Voir les modèles',ctaOrder:'Demander ma figurine',sc4:'Échelle',sc3:'Échelle',handB:'100 %',handS:'Peint à la main',npcAlt:'Sébastien, le peintre de Soul Forger, à côté de sa figurine de Guts',npcName:'Sébastien · Le forgeron',
 say:['Salut, voyageur. Je peins des figurines depuis 3 ans.','Mon truc, c’est le grand format : des pièces qu’on tient à deux mains, et tout le temps qu’il faut sur les détails.','Chaque figurine est imprimée en résine et peinte à la main, une à la fois. Choisis ton héros, je m’occupe du reste.'],
-opt1:'Montre moi tes modèles',opt2:'Je veux commander une figurine',opt3:'Parle moi de toi',uniH:'Choisissez votre univers',uniP:'Jeux vidéo, manga, films et comics : choisissez un monde pour voir ses figurines.',uniAll:'Tous les modèles',models:n=>n+' modèle'+(n>1?'s':''),sfU:'Peints par Soul Forger',
+opt1:'Montre moi tes modèles',opt2:'Je veux commander une figurine',opt3:'Parle moi de toi',uniH:'Choisissez votre univers',uniP:'Jeux vidéo, manga, films et comics : choisissez un monde pour voir ses figurines.',uniNote:'L’achat du fichier du modèle se fait par vous, via le lien officiel de son créateur.',uniAll:'Tous les modèles',models:n=>n+' modèle'+(n>1?'s':''),sfU:'Peints par Soul Forger',
 modH:'Les modèles',modP:'Les images montrent le modèle d’origine. La pièce finale est peinte dans le style Soul Forger.',search:'Chercher un modèle (Batman, Zelda…)',allU:'Tous les univers',count:n=>n+' modèle'+(n>1?'s':''),more:'Voir plus',none:'Aucun modèle ne correspond.',
 want:'Je veux cette figurine',inReq:'Dans ma demande ✓',photos:n=>n+' photo'+(n>1?'s':''),excl:'Exclusif',painted:'Peint par Soul Forger',
 howH:'Comment ça marche',p1h:'Choisissez',p1:'Parcourez les univers et cliquez sur « Je veux cette figurine ». Vous pouvez en choisir plusieurs.',p2h:'Votre taille',p2:'Je travaille en grand format uniquement : échelle 1/4 ou 1/3. Dites moi ce que vous préférez.',p3h:'Je la forge',p3:'Je vous réponds par mail, puis j’imprime la résine et je peins la figurine à la main, avec soin, jusqu’au moindre détail.',
@@ -366,7 +366,7 @@ ftAbout:'Figurines en résine grand format, imprimées et peintes à la main en 
 disc:'Image d’interprétation. La pièce finale sera peinte dans le style Soul Forger. Image non contractuelle.',mien:'Pièce peinte par Soul Forger.',close:'Fermer',prev:'Précédente',next:'Suivante'},
 en:{logoSub:'Painted figures',navUni:'Universes',navMod:'Models',navAt:'The workshop',navSize:'Sizes',navOrder:'Order',kick:'Resin · Large scale · Hand painted',heroSub:'Collector figures',lead:'I bring your heroes to life in resin, at large scale, and paint them by hand, one piece at a time.',ctaMod:'See the models',ctaOrder:'Request my figure',sc4:'Scale',sc3:'Scale',handB:'100%',handS:'Hand painted',npcAlt:'Sébastien, the Soul Forger painter, next to his Guts figure',npcName:'Sébastien · The forger',
 say:['Hi, traveller. I have been painting figures for 3 years.','My thing is large scale: pieces you hold with both hands, and all the time it takes on the details.','Every figure is printed in resin and painted by hand, one at a time. Pick your hero, I take care of the rest.'],
-opt1:'Show me your models',opt2:'I want to order a figure',opt3:'Tell me about you',uniH:'Choose your universe',uniP:'Video games, manga, films and comics: pick a world to see its figures.',uniAll:'All models',models:n=>n+' model'+(n>1?'s':''),sfU:'Painted by Soul Forger',
+opt1:'Show me your models',opt2:'I want to order a figure',opt3:'Tell me about you',uniH:'Choose your universe',uniP:'Video games, manga, films and comics: pick a world to see its figures.',uniNote:'You buy the model file yourself, through its creator’s official link.',uniAll:'All models',models:n=>n+' model'+(n>1?'s':''),sfU:'Painted by Soul Forger',
 modH:'The models',modP:'Images show the original model. The final piece is painted in the Soul Forger style.',search:'Search a model (Batman, Zelda…)',allU:'All universes',count:n=>n+' model'+(n>1?'s':''),more:'Show more',none:'No model matches.',
 want:'I want this figure',inReq:'In my request ✓',photos:n=>n+' photo'+(n>1?'s':''),excl:'Exclusive',painted:'Painted by Soul Forger',
 howH:'How it works',p1h:'Choose',p1:'Browse the universes and click “I want this figure”. You can pick several.',p2h:'Your size',p2:'I only work at large scale: 1/4 or 1/3. Tell me which one you prefer.',p3h:'I forge it',p3:'I answer you by email, then I print the resin and paint the figure by hand, with care, down to the smallest detail.',
